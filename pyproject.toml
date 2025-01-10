@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "harbor-queue"
+version = "2.4.0rc2"
+description = "A small, dependency-free job queue with pluggable backends."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Harbor Platform Team" }]
+
+[project.optional-dependencies]
+redis = ["redis>=5.0"]
+metrics = ["opentelemetry-api>=1.24"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harbor_queue"]
